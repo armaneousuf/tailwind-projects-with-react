@@ -1,17 +1,16 @@
 import { useState } from "react";
 
 export default function App() {
-  const [items, setItems] = useState([
-    "drink water",
-    "read",
-    "walk",
-    "code",
-    "write",
-  ]);
+  const [items, setItems] = useState([]);
   const [newItem, setNewItem] = useState("");
-  console.log(newItem)
   function deleteItem(itemToDelete) {
     setItems(items.filter((item) => item !== itemToDelete));
+  }
+
+  function addItem() {
+    if (newItem.trim() === "") return;
+    setItems((prevData) => [...prevData, newItem]);
+    setNewItem("");
   }
   return (
     <div className="inline-block">
@@ -21,7 +20,12 @@ export default function App() {
         type="text"
         className="border border-white rounded-2xl p-2 ml-5"
       />
-      <button className="p-5 m-5 bg-zinc-700 rounded-2xl cursor-pointer">Add habit</button>
+      <button
+        className="p-5 m-5 bg-zinc-700 rounded-2xl cursor-pointer"
+        onClick={() => addItem()}
+      >
+        Add habit
+      </button>
       {items.map((item, index) => (
         <button
           className="m-5 bg-zinc-700 p-5 rounded-2xl text-xl relative"
