@@ -12,10 +12,17 @@ export default function App() {
     setItems((prevData) => [...prevData, newItem]);
     setNewItem("");
   }
+
+  function handleKeyDown(e) {
+    if(e.key === "Enter"){
+      addItem()
+    }
+  }
   return (
     <div className="inline-block">
       <input
         onChange={(e) => setNewItem(e.target.value)}
+        onKeyDown={handleKeyDown}
         value={newItem}
         type="text"
         className="border border-white rounded-2xl p-2 ml-5"
