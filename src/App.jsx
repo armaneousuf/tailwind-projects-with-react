@@ -1,12 +1,33 @@
-import "./App.css";
+import { useState } from "react";
 
-function App() {
+export default function App() {
+  const [items, setItems] = useState([
+    "drink water",
+    "read",
+    "walk",
+    "code",
+    "write",
+  ]);
+
+  function deleteItem(itemToDelete) {
+    setItems(items.filter((item) => item !== itemToDelete));
+  }
   return (
-    <>
-      <h1>Testing from test-feature branch</h1>
-    {/* Practice pull request */}
-    </>
+    <div>
+      {items.map((item, index) => (
+        <button
+          className="m-5 bg-zinc-700 p-5 rounded-2xl text-xl relative"
+          key={index}
+        >
+          {item}{" "}
+          <span
+            onClick={() => deleteItem(item)}
+            className="cursor-pointer absolute top-0 text-xs"
+          >
+            X
+          </span>
+        </button>
+      ))}
+    </div>
   );
 }
-
-export default App;
