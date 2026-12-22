@@ -39,12 +39,14 @@ export default function App() {
           key={index}
         >
           {item}{" "}
-          <span
+          <div>
+            <span
             onClick={() => deleteItem(item)}
-            className="cursor-pointer absolute top-0 text-xs"
+            className="cursor-pointer absolute top-0 right-0 text-xs bg-zinc-900 w-full "
           >
             X
           </span>
+          </div>
         </button>
       ))}
     </div>
