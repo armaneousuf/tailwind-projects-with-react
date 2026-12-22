@@ -3,19 +3,20 @@ import { useState } from "react";
 export default function App() {
   const [items, setItems] = useState([]);
   const [newItem, setNewItem] = useState("");
-  function deleteItem(itemToDelete) {
-    setItems(items.filter((item) => item !== itemToDelete));
+  function deleteItem(id) {
+    setItems(items.filter((item) => item.id !== id));
   }
 
-  function addItem() {
-    if (newItem.trim() === "") return;
-    setItems((prevData) => [...prevData, newItem]);
+  const addItem = () => {
+    const name = newItem.trim();
+    if (!name) return;
+    setItems((prev) => [...prev, { id: crypto.randomUUID(), name }]);
     setNewItem("");
-  }
+  };
 
   function handleKeyDown(e) {
-    if(e.key === "Enter"){
-      addItem()
+    if (e.key === "Enter") {
+      addItem();
     }
   }
   return (
@@ -33,21 +34,19 @@ export default function App() {
       >
         Add habit
       </button>
-      {items.map((item, index) => (
-        <button
-          className="m-5 bg-zinc-700 p-5 rounded-2xl text-xl relative"
-          key={index}
+      {items.map((item) => (
+        <div
+          key={item.id}
+          className="relative inline-block m-5 bg-zinc-700 p-5 rounded-2xl text-xl"
         >
-          {item}{" "}
-          <div>
-            <span
-            onClick={() => deleteItem(item)}
-            className="cursor-pointer absolute top-0 right-0 text-xs bg-zinc-900 w-full "
+          <span>{item.name}</span>
+          <button
+            onClick={() => deleteItem(item.id)}
+            className="absolute top-1 right-2 text-xs cursor-pointer"
           >
             X
-          </span>
-          </div>
-        </button>
+          </button>
+        </div>
       ))}
     </div>
   );
